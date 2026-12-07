@@ -169,7 +169,6 @@ O grupo utilizou ferramentas de apoio ao **planejamento, implementação, depura
 - O tempo é discreto (24 horas por Sol simulado), sem sincronização com o tempo marciano real.
 - A classificação textual não representa, isoladamente, a saúde biológica das plantas.
 - O histórico e a retomada dependem dos arquivos binários gerados pelo simulador e do suporte às **syscalls** de arquivo do MARS.
-- **Rastreabilidade dos testes:** o teste de situação limite apresenta resultados derivados do código, além da confirmação geral de funcionamento pela equipe; a combinação exata não foi capturada na gravação. A contagem de instruções, os procedimentos e o uso da pilha foram conferidos diretamente no arquivo definitivo.
 
 ---
 
