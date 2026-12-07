@@ -1,34 +1,5 @@
-# Plano de testes — GlobalPoint
+# Testes — GLOBALPOINT
 
-> Casos **planejados**, ainda **não executados** no MARS. Não registrar aprovação antes de testar.
+Os **três casos de teste exigidos** (funcionamento normal, entrada inválida e situação limite), com entradas, resultados esperados e estado da observação, foram documentados na seção **[Testes do README](../README.md#-4-testes)**, conforme as orientações finais da professora.
 
-## Teste 1 — Fluxo normal
-**Entrada sugerida:** temperatura 32, umidade 35, luminosidade 45.
-
-**Esperado pelas regras iniciais:** ventilação, irrigação e iluminação ligadas; uma rodada registrada. Classificação e energia dependerão das fórmulas a definir.
-
-**Resultado observado:** pendente. **Status:** não executado.
-
-## Teste 2 — Entrada inválida
-**Entrada:** opção inexistente no menu e/ou leitura fora da faixa que o grupo definir.
-
-**Esperado:** rejeitar a entrada, informar erro e permitir nova tentativa sem corromper o estado.
-
-**Resultado observado:** pendente. **Status:** não executado.
-
-## Teste 3 — Limite de capacidade
-**Entrada:** dez rodadas válidas e tentativa de registrar a 11ª.
-
-**Esperado:** manter dez registros, informar histórico cheio e não armazenar a 11ª.
-
-**Resultado observado:** pendente. **Status:** não executado.
-
-## Testes adicionais
-- Leituras iguais aos limites (30, 40, 50).
-- Encerrar sem nenhuma rodada.
-- Ativar zero, um ou dois equipamentos.
-- Conferir preservação de registradores e retorno de procedimentos.
-- Conferir histórico e consumo acumulado.
-
-## Registro de execução
-Para cada teste: data, versão/commit, versão do MARS, entrada, saída observada, resultado (aprovado/reprovado), responsável e correção.
+As entradas inválidas `40` para temperatura, `678` para umidade e `0` para Sol foram observadas na demonstração gravada. **O teste de situação limite ainda requer execução e registro da saída observada com o código final**; não deve ser apresentado como validado antecipadamente.
