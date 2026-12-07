@@ -3,7 +3,7 @@
 
 > **🌱 Missão:** manter uma estufa marciana em condições adequadas para o cultivo, analisando o ambiente e tomando decisões automáticas sobre seus equipamentos.
 >
-> **⚠️ Documentação em preparação:** o `src/globalpoint.asm` da branch principal ainda é um arquivo de planejamento, **não** o código demonstrado no vídeo. Antes de entregar, é obrigatório substituir esse arquivo pelo `GLOBALPOINT.asm` final, verificar a contagem de instruções e atualizar a versão. Não considere esta documentação, isoladamente, uma entrega executável.
+> **✅ Código-fonte definitivo incluído:** [`src/GLOBALPOINT.asm`](src/GLOBALPOINT.asm) — 826 linhas físicas e **620 instruções MIPS úteis**, contadas sem comentários, diretivas, declarações de dados ou rótulos isolados. **Versão acadêmica final de 07/12/2026**. O funcionamento em MARS mostrado no vídeo foi demonstrado pelo grupo; a auditoria textual deste repositório foi feita sobre o arquivo definitivo.
 
 **Disciplina:** Arquitetura e Organização de Computadores · **Docente:** Profa. Denise Stringhini · **Instituição:** ICT — Universidade Federal de São Paulo
 
@@ -54,12 +54,12 @@ flowchart TD
 
 ## 🖥️ 2. Como executar
 
-**Arquivo principal da versão final:** `src/GLOBALPOINT.asm` — **ainda precisa ser adicionado ao repositório**. O `src/globalpoint.asm` atualmente publicado **não é executável**.
+**Arquivo principal:** [`src/GLOBALPOINT.asm`](src/GLOBALPOINT.asm), código completo entregue pelo grupo. O esboço anterior `src/globalpoint.asm` foi removido.
 
 **Ambiente apresentado no vídeo:** MARS **4.5**, com Java instalado e simulação pelo painel **Run I/O**. Para reproduzir a execução, manter **Delayed Branching desabilitado** e pseudoinstruções habilitadas.
 
 1. Baixe o repositório e abra o **MARS 4.5**.
-2. Em **File → Open**, selecione `src/GLOBALPOINT.asm` (depois de adicionar o código final).
+2. Em **File → Open**, selecione `src/GLOBALPOINT.asm`.
 3. Execute **Run → Assemble (F3)** e depois **Run → Go (F5)**.
 4. No **Run I/O**, informe um **Sol inicial inteiro entre 1 e 65536**.
 5. Escolha uma opção do menu e siga as mensagens exibidas.
@@ -81,12 +81,12 @@ Depois de cada registro, use **1** para avançar uma hora ou **0** para encerrar
 | Elemento | Responsabilidade na simulação |
 |:--|:--|
 | Dados e tabelas ` .data ` | Textos, culturas, limites ideais, parâmetros do clima, estados e buffers |
-| Inicialização | Preparar o Sol, recuperar progresso ou iniciar um novo cultivo |
-| Laço principal | Avançar o relógio da estufa e processar cada nova hora |
-| Entrada e validação | Ler comandos e rejeitar valores fora dos intervalos previstos |
-| Controle ambiental | Comparar dados com valores ideais e decidir os equipamentos |
-| Atualização e classificação | Representar ambiente interno e informar situação geral |
-| Persistência | Salvar e recuperar estado e registros simulados |
+| Inicialização (`main`, `carregar_estado`) | Ler o Sol inicial, recuperar progresso previamente salvo e apresentar menu |
+| Laço principal (`ciclo`, `hora_loop`) | Avançar o relógio, guardar cada leitura, atualizar dias e alternar cultivos ao fim de cada ciclo |
+| Entrada e validação (`ler_inteiro`) | Ler string via syscall 8, converter dígitos, rejeitar texto não numérico e conferir limites |
+| Controle (`influencia_externa`, `controlar_equipamentos`, `decisao`, `corrigir_interno`, `ajustar`) | Modelar influência externa, determinar necessidades, registrar transições dos seis equipamentos e aproximar o interior dos ideais |
+| Classificação (`classificar`, `avaliar_geral`) | Comparar **condições externas** aos ideais; `PERFEITO` se todas exatas, `CRITICO` se todas fora da tolerância; `ATENCAO` nos demais casos |
+| Persistência (`salvar_estado`, `carregar_estado`, `registrar_leitura`, `escrever_arquivo`) | Salvar estado de 13 palavras (52 bytes) e histórico de 26 palavras (104 bytes) em arquivos binários |
 
 **Relação com os requisitos do enunciado:**
 
@@ -95,14 +95,14 @@ Depois de cada registro, use **1** para avançar uma hora ou **0** para encerrar
 | Execução no MARS, entrada e saída | Console **Run I/O**; solicitações do Sol, menu e condições de teste |
 | Decisões e repetições reais | Comparações de valores, seleção de ações dos equipamentos e avanço horário |
 | Vetor, matriz ou string | Tabelas de culturas, parâmetros climáticos e mensagens na seção de dados |
-| Pelo menos três procedimentos | **Pendente de auditoria do arquivo final:** identificar rótulos e chamadas `jal`/`jr $ra` |
-| Parâmetros, retornos e preservação de registradores | **Pendente de auditoria:** conferir convenções MIPS no código entregue |
-| Pilha justificada | **Pendente de auditoria:** identificar instruções sobre `$sp` e registradores preservados |
+| Pelo menos três procedimentos | **Confirmado:** `ler_inteiro` (linhas 768–826), `sortear_clima` (377–409), `controlar_equipamentos` (431–482), `avaliar_geral` (548–593), entre outros |
+| Parâmetros, retornos e preservação de registradores | **Confirmado:** `gerar_aleatorio` recebe `$a0/$a1` e retorna `$v0` (361–376); `copiar_vetor` recebe `$a0–$a2` (347–356); `sortear_clima` preserva `$ra` e `$s0–$s2` (380–408) |
+| Pilha justificada | **Confirmado:** `sortear_clima` reserva 16 bytes (380–408); `controlar_equipamentos` (432–481), `avaliar_geral` (549–592) e `ler_inteiro` (769–822) preservam `$ra` e registradores necessários em chamadas aninhadas |
 | Entradas inválidas e encerramento | Validação de Sol, temperatura, umidade e luminosidade; opção **0** |
 | Estado atualizado e ações relacionadas | Evolução temporal, decisões dos equipamentos e atualização ambiental |
-| **100 instruções MIPS úteis** | **Contagem pendente**: só pode ser calculada sobre o `GLOBALPOINT.asm` final; não incluir comentários, diretivas ou rótulos isolados |
+| **100 instruções MIPS úteis** | **Confirmado: 620 instruções** em `src/GLOBALPOINT.asm`, de 826 linhas físicas, contabilizando uma instrução por linha (inclusive pseudoinstruções) e excluindo comentários, rótulos isolados e diretivas |
 
-> **Contagem de instruções úteis:** **A CONFERIR NO CÓDIGO FINAL.** O arquivo antigo de planejamento publicado no GitHub não permite comprovar a complexidade mínima. Não foi atribuída uma contagem fictícia.
+> **Auditoria estática do código entregue:** 620 instruções úteis MIPS em 826 linhas físicas. A seção `.data` inclui vetores `nomes`, `tempIdeal`, `umidIdeal`, `luzIdeal`, `diasCultivo`, `tolerancias`, `clima`, `externos`, `ideais`, `fixos`, `necessidades`, `acoes` e `registro`. O fluxo principal fica nas linhas 89–276. Os blocos de persistência ficam nas linhas 597–763 e a validação nas linhas 768–826. **A execução do código neste ambiente não foi testada com o MARS instalado**, portanto os resultados observados abaixo referem-se à gravação enviada pelo grupo.
 
 ## 🧪 4. Testes
 
@@ -112,7 +112,7 @@ Os exemplos abaixo foram extraídos da **gravação de 07/12/2026**. Para repeti
 |:--|:--|:--|:--|
 | **✅ 1. Funcionamento normal** | Sol **100**; iniciar a simulação e avançar uma hora | Exibir cultura, valores ideais, ambiente externo, ação dos equipamentos, ambiente interno, estado geral e salvar progresso | **Observado no vídeo:** cultura Alface, ciclo **1 de 3**, Sol **100**, exibição de valores ideais e decisões dos seis equipamentos; mensagem **“Estado salvo.”** |
 | **🛑 2. Entrada inválida** | Informar Sol **0** e, no modo de teste, temperatura **40 °C**, umidade **678%** e luminosidade **678%**; depois corrigir | Rejeitar cada entrada fora da faixa, sem aceitar o valor inválido, e solicitar nova tentativa | **Observado no vídeo:** **“VALOR INVALIDO! TENTE NOVAMENTE.”** e reapresentação do campo. Também foi demonstrada a rejeição do Sol **0**. |
-| **🧭 3. Situação limite** | Iniciar teste limpo com Sol **65536** (máximo permitido), temperatura externa **−153 °C**, umidade **0%** e luminosidade **100%** | Aceitar valores exatamente nos limites definidos e processar uma hora sem erro de validação | **Não verificado na gravação**; executar no MARS com o arquivo final e registrar a saída observada antes da entrega. |
+| **🧭 3. Situação limite** | Iniciar teste limpo com Sol **65536** (máximo permitido), temperatura externa **−153 °C**, umidade **0%** e luminosidade **100%** | Aceitar valores exatamente nos limites definidos e processar uma hora sem erro de validação | **Não verificado na gravação**; a inspeção das condições `ler_inteiro` indica aceitação dos extremos inclusivos. Repetir no MARS e registrar a saída observada para validação dinâmica. |
 
 **Exemplo observado no teste normal:** em uma hora da simulação, as condições externas exibidas foram **−100 °C, 59% de umidade e 0% de luminosidade**; o programa mostrou decisões dos equipamentos, condições internas de **13 °C, 70% e 60%** e estado geral **CRITICO**. Esses valores são uma observação daquela execução, não uma previsão para toda inicialização.
 
@@ -120,7 +120,7 @@ Os exemplos abaixo foram extraídos da **gravação de 07/12/2026**. Para repeti
 
 **Gravação apresentada pelo grupo:** [Assistir no Google Drive](https://drive.google.com/file/d/1__0LKEmw43oHN5IlJqk2HG1JWBYjIncR/view?usp=sharing).
 
-> **Ajuste de entrega:** a gravação original tem **2min04,9s**. O documento **Orientações finais** exige **até 2 minutos**. Substituir este link pelo da versão encurtada antes da submissão. O vídeo original já apresenta uma execução funcional e testes de entradas inválidas.
+> **Duração:** a gravação original (2min04,9s) ultrapassa o limite da professora. Foi preparada uma versão recortada com **1min59,2s** para a entrega, mas ainda é necessário publicá-la em uma URL acessível à professora e atualizar o link acima. A edição não altera o conteúdo do código.
 
 ## 👩‍🚀 6. Participação dos integrantes
 
@@ -151,7 +151,7 @@ As sugestões de IA foram usadas como **apoio**, não como substituto de testes 
 - O tempo é discreto (24 horas por Sol simulado), sem sincronização com o tempo marciano real.
 - A classificação textual não representa, isoladamente, a saúde biológica das plantas.
 - O histórico e a retomada dependem dos arquivos binários gerados pelo simulador e do suporte às **syscalls** de arquivo do MARS.
-- **Pendência de entrega:** conferir o código-fonte final, a contagem de instruções, os procedimentos, a pilha, o teste de situação limite e a duração do vídeo.
+- **Verificação adicional antes de submeter:** executar no MARS a situação limite e anexar seu resultado observado; publicar a versão do vídeo com até dois minutos e atualizar o link. A contagem de instruções, os procedimentos e o uso da pilha já foram verificados diretamente no arquivo definitivo.
 
 ---
 
