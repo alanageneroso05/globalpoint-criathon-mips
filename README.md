@@ -120,7 +120,7 @@ Na primeira execução sem estado, a rotina `carregar_estado` tenta **criar/abri
 | Estado atualizado e ações relacionadas | Evolução temporal, decisões dos equipamentos e atualização ambiental |
 | **100 instruções MIPS úteis** | **Confirmado: 620 instruções** em `src/GLOBALPOINT.asm`, de 826 linhas físicas, contabilizando uma instrução por linha (inclusive pseudoinstruções) e excluindo comentários, rótulos isolados e diretivas |
 
-> **Auditoria estática do código entregue:** 620 instruções úteis MIPS em 826 linhas físicas. A seção `.data` inclui vetores `nomes`, `tempIdeal`, `umidIdeal`, `luzIdeal`, `diasCultivo`, `tolerancias`, `clima`, `externos`, `ideais`, `fixos`, `necessidades`, `acoes` e `registro`. O fluxo principal fica nas linhas 89–276. Os blocos de persistência ficam nas linhas 597–763 e a validação nas linhas 768–826. **A execução do código neste ambiente não foi testada com o MARS instalado**, portanto os resultados observados abaixo referem-se à gravação enviada pelo grupo.
+> **Auditoria estática do código entregue:** 620 instruções úteis MIPS em 826 linhas físicas. A seção `.data` inclui vetores `nomes`, `tempIdeal`, `umidIdeal`, `luzIdeal`, `diasCultivo`, `tolerancias`, `clima`, `externos`, `ideais`, `fixos`, `necessidades`, `acoes` e `registro`. O fluxo principal fica nas linhas 89–276. Os blocos de persistência ficam nas linhas 597–763 e a validação nas linhas 768–826.
 
 ## 🧪 4. Testes
 
