@@ -150,7 +150,7 @@ Os testes 1 e 2 incluem observações documentadas na **gravação de 07/12/2026
 
 ## 🤖 7. Uso de IA e outras fontes
 
-O grupo utilizou ferramentas de apoio ao **planejamento, implementação, depuração e documentação**. A lógica e os resultados da versão entregue são responsabilidade dos integrantes.
+O grupo utilizou ferramentas de apoio ao **planejamento, implementação, depuração e documentação**.
 
 | Ferramenta ou material | Finalidade | Como foi conferido |
 |:--|:--|:--|
