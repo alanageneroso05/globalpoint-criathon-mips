@@ -80,7 +80,7 @@ O código utiliza dois arquivos binários:
 - `globalpoint_estado_v5.dat`: guarda a evolução da simulação (estado de 13 palavras, **52 bytes por gravação**).
 - `globalpoint_registros_v5.dat`: acrescenta cada leitura horária ao histórico (**104 bytes por registro**).
 
-**Atenção:** os nomes no código são **caminhos relativos**. O MARS cria/abre os arquivos no **diretório de trabalho do processo Java/MARS**, que pode não ser a pasta onde está o `.asm`. Não suponha que estarão necessariamente em `src/`.
+**Atenção:** os nomes no código são **caminhos relativos**. O MARS cria/abre os arquivos no **diretório de trabalho do processo Java/MARS**, que pode não ser a pasta onde está o `.asm`.
 
 **Para executar um teste reproduzível desde o começo:**
 
