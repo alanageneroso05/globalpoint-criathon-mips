@@ -74,7 +74,25 @@ No **modo de teste**, são aceitas leituras inteiras de **temperatura externa de
 
 Depois de cada registro, use **1** para avançar uma hora ou **0** para encerrar. O projeto representa um dia por **24 horas simuladas**, sem espera física de uma hora.
 
-**Persistência:** a implementação final descrita pelo grupo utiliza os arquivos binários `globalpoint_estado_v5.dat` e `globalpoint_registros_v5.dat`. Para repetir um teste desde o início, faça backup desses arquivos e remova as cópias de trabalho antes de executar; guarde os resultados do teste separadamente. Os arquivos são dados binários, não relatórios legíveis em editor de texto.
+### 💾 Persistência e reinício dos testes
+
+O código utiliza dois arquivos binários:
+- `globalpoint_estado_v5.dat`: guarda a evolução da simulação (estado de 13 palavras, **52 bytes por gravação**).
+- `globalpoint_registros_v5.dat`: acrescenta cada leitura horária ao histórico (**104 bytes por registro**).
+
+**Atenção:** os nomes no código são **caminhos relativos**. O MARS cria/abre os arquivos no **diretório de trabalho do processo Java/MARS**, que pode não ser a pasta onde está o `.asm`. Não suponha que estarão necessariamente em `src/`.
+
+**Para executar um teste reproduzível desde o começo:**
+
+1. **Encerre a execução** no MARS e, preferencialmente, feche o simulador antes de manipular arquivos.
+2. Localize `globalpoint_estado_v5.dat` e `globalpoint_registros_v5.dat` na pasta de trabalho do MARS (se não souber onde fica, procure esses nomes no computador e confira quais cópias foram modificadas na última execução).
+3. **Faça backup dos dois arquivos** em outra pasta e **remova ou renomeie as cópias da pasta de trabalho** — por exemplo, para `.dat.bak`. Não apague o código `.asm`.
+4. Reabra o código no MARS, use **Assemble (F3)** e **Go (F5)**; isso reinicializa as variáveis `.data` da execução.
+5. **Confirme que aparece a pergunta `Sol inicial (1 a 65536):`.** Se ela não aparecer, provavelmente o programa carregou um estado persistido: verifique se existe outra cópia de `globalpoint_estado_v5.dat` no diretório de trabalho efetivo.
+6. Digite a **mesma sequência de entradas** para reproduzir o teste. Para o caso limite: `65536`, opção `2`, `-153`, `0`, `100`, depois opção `0` para encerrar.
+7. Salve o texto ou capturas do painel **Run I/O**; observe a classificação, os valores internos, as ações dos equipamentos e as mensagens sobre gravação.
+
+Na primeira execução sem estado, a rotina `carregar_estado` tenta **criar/abrir** o arquivo de estado (syscall 13, flag 9); isso é esperado. Em uma nova execução, um estado anterior pode ser recuperado automaticamente, **sem solicitar um novo Sol**. A opção de menu `2` **não reinicia** a simulação, apenas escolhe condições externas fixas. **Os arquivos são binários**, não relatórios de texto, e não precisam ser incluídos no GitHub para executar o programa.
 
 ## 🧩 3. Organização do código e requisitos MIPS
 
