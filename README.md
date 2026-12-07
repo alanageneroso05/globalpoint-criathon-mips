@@ -154,7 +154,7 @@ O grupo utilizou ferramentas de apoio ao **planejamento, implementação, depura
 
 | Ferramenta ou material | Finalidade | Como foi conferido |
 |:--|:--|:--|
-| **ChatGPT (IA)** | Apoiar pesquisas iniciais sobre o ambiente marciano e parâmetros de cultivo; discutir alternativas de implementação em Assembly MIPS; oferecer dicas de execução e de correção de erros; auxiliar na organização desta documentação | As sugestões foram avaliadas pelo grupo em relação ao objetivo do projeto; o comportamento implementado foi conferido por leitura do código e por execuções no MARS, incluindo os testes de entradas inválidas demonstrados no vídeo |
+| **ChatGPT (IA)** | Apoiar pesquisas iniciais sobre o ambiente marciano e parâmetros de cultivo; discutir alternativas de implementação em Assembly MIPS; oferecer dicas de execução e de correção de erros; auxiliar na organização da documentação | As sugestões foram avaliadas pelo grupo em relação ao objetivo do projeto; o comportamento implementado foi conferido por leitura do código e por execuções no MARS, incluindo os testes de entradas inválidas demonstrados no vídeo |
 | **MARS 4.5** | Montar e executar o programa MIPS; acompanhar mensagens e entradas no painel **Run I/O**; observar decisões dos equipamentos e valores calculados | Execução demonstrada no vídeo, com exibição das condições ambientais, decisões dos equipamentos, estado geral e mensagens de salvamento |
 | **Enunciado e Orientações finais — CRIATHON MIPS (Profa. Denise Stringhini)** | Definir os requisitos técnicos, a organização do GitHub e os itens obrigatórios da entrega | Conferência dos itens no código `src/GLOBALPOINT.asm` e nas seções deste README |
 
