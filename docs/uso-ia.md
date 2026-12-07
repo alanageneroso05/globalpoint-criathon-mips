@@ -1,18 +1,5 @@
-# Uso de inteligência artificial — GlobalPoint
+# Uso de IA e outras fontes — GLOBALPOINT
 
-## Registro inicial — 26/10/2026
-**Ferramenta:** ChatGPT.
+O registro atualizado para a entrega está na seção **[Uso de IA e outras fontes do README](../README.md#-7-uso-de-ia-e-outras-fontes)**.
 
-**Utilização:** discussão e aprimoramento da proposta da estufa, posicionamento do público previsto, planejamento de funcionalidades e preparação inicial do README, ficha técnica, testes e documentação de IA.
-
-**Decisões do grupo:** tema estufa espacial; nome GlobalPoint; histórico de 10 rodadas; manutenção da divisão de tarefas; não ampliar o escopo sem necessidade.
-
-**Validação:** revisão do planejamento. **Ainda não houve compilação nem execução do programa no MARS.** Os requisitos e casos de teste estão descritos como planejados.
-
-## Registro de novas interações
-| Data | Ferramenta e finalidade | Sugestão aproveitada | Revisão humana | Teste/validação | Responsável |
-| --- | --- | --- | --- | --- | --- |
-| A preencher | A preencher | A preencher | A preencher | A preencher | A preencher |
-
-## Compromissos
-Revisar e compreender toda sugestão de IA, validar código no MARS, registrar correções, manter documentação fiel ao que foi implementado e preparar todas as integrantes para explicar o programa.
+O grupo relatou apoio do ChatGPT para investigação de parâmetros ambientais didáticos, dicas de desenvolvimento e execução em MIPS/MARS e análise de falhas encontradas ao testar o programa. A verificação concretamente demonstrada na gravação inclui a rejeição de entradas fora da faixa e a repetição das solicitações. A equipe continua responsável pelo funcionamento e compreensão do código.
