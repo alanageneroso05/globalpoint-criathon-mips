@@ -152,15 +152,17 @@ Os testes 1 e 2 incluem observações documentadas na **gravação de 07/12/2026
 
 ## 🤖 7. Uso de IA e outras fontes
 
-Foi utilizado o **ChatGPT** como ferramenta de apoio, principalmente para:
-- Pesquisa e discussão de **parâmetros ambientais** usados na simulação marciana, posteriormente adotados como aproximações didáticas.
-- Sugestões sobre desenvolvimento em **Assembly MIPS**, configuração e execução no **MARS**.
-- Apoio na investigação de mensagens de erro e em correções durante os testes.
-- Revisão de clareza e organização da documentação para a entrega acadêmica.
+O grupo utilizou ferramentas de apoio ao **planejamento, implementação, depuração e documentação**. A lógica e os resultados da versão entregue são responsabilidade dos integrantes.
 
-**Exemplo de uso e verificação:** ao ajustar a validação de entradas, o grupo conferiu no MARS se valores fora dos intervalos eram rejeitados e se o programa voltava a solicitar a leitura. O vídeo registra, por exemplo, a entrada **40** para temperatura externa (faixa permitida: −153 a 20) e **678** para umidade (faixa: 0 a 100), ambas rejeitadas com nova solicitação.
+| Ferramenta ou material | Finalidade | Como foi conferido |
+|:--|:--|:--|
+| **ChatGPT (IA)** | Apoiar pesquisas iniciais sobre o ambiente marciano e parâmetros de cultivo; discutir alternativas de implementação em Assembly MIPS; oferecer dicas de execução e de correção de erros; auxiliar na organização desta documentação | As sugestões foram avaliadas pelo grupo em relação ao objetivo do projeto; o comportamento implementado foi conferido por leitura do código e por execuções no MARS, incluindo os testes de entradas inválidas demonstrados no vídeo |
+| **MARS 4.5** | Montar e executar o programa MIPS; acompanhar mensagens e entradas no painel **Run I/O**; observar decisões dos equipamentos e valores calculados | Execução demonstrada no vídeo, com exibição das condições ambientais, decisões dos equipamentos, estado geral e mensagens de salvamento |
+| **Enunciado e Orientações finais — CRIATHON MIPS (Profa. Denise Stringhini)** | Definir os requisitos técnicos, a organização do GitHub e os itens obrigatórios da entrega | Conferência dos itens no código `src/GLOBALPOINT.asm` e nas seções deste README |
 
-As sugestões de IA foram usadas como **apoio**, não como substituto de testes e compreensão do algoritmo. Os parâmetros são de **modelagem educacional**. Outras referências relevantes são o enunciado do **CRIATHON MIPS**, as **Orientações finais** da professora Denise Stringhini e os materiais da disciplina.
+**Exemplo concreto de uso e validação:** a IA foi usada como apoio na investigação de erros e nas orientações de validação. A rotina `ler_inteiro` (linhas 768–826) recebe a faixa permitida por meio de `$a1` (mínimo) e `$a2` (máximo), interpreta a entrada e, quando inválida, executa `ler_erro`, exibindo a mensagem e voltando a solicitar o valor. Na demonstração gravada, a temperatura **40 °C** foi rejeitada diante da faixa **−153 a 20 °C**, assim como a umidade **678%** diante da faixa **0 a 100%**. A repetição da solicitação no MARS constitui a evidência observável dessa verificação.
+
+**Critério adotado:** os parâmetros de Marte e dos cultivos são **aproximações didáticas**, e não valores agronômicos ou meteorológicos validados para operação real. As sugestões da IA foram utilizadas como apoio; a versão final foi definida, revisada e apresentada pelo grupo. O vídeo comprova os comportamentos que mostra, mas não substitui testes de todos os caminhos possíveis do programa.
 
 ## ⚠️ 8. Limitações conhecidas
 
