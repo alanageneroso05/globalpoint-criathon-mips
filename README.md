@@ -144,7 +144,7 @@ Os testes 1 e 2 incluem observações documentadas na **gravação de 07/12/2026
 |:--|:--|
 | **Alana Generoso Fidélis da Cruz** | Concepção da ideia e pesquisas iniciais; parte escrita, documentação, organização do GitHub e preparação da entrega final; apresentação |
 | **Fernanda Ribeiro** | Concepção da ideia e pesquisas iniciais; gravação do vídeo demonstrativo; apresentação |
-| **Julia Cristina Perroni De Martini Pereira** | Concepção da ideia e pesquisas iniciais; desenvolvimento do código; apresentação |
+| **Julia Cristina Perroni De Martini Pereira** | Concepção da ideia e pesquisas iniciais; desenvolvimento do código; elaboração da documentação; apresentação |
 | **Vinicius Consantino Almeida** | Desenvolvimento do código em Assembly MIPS; apresentação |
 | **Enzo Ascaneo Gomes** | Desenvolvimento do código em Assembly MIPS; apresentação |
 
