@@ -106,21 +106,21 @@ Depois de cada registro, use **1** para avançar uma hora ou **0** para encerrar
 
 ## 🧪 4. Testes
 
-Os exemplos abaixo foram extraídos da **gravação de 07/12/2026**. Para repetição controlada, utilize MARS 4.5, os mesmos valores de entrada e uma cópia limpa dos arquivos de persistência. As observações em vídeo não substituem uma auditoria completa do arquivo-fonte final.
+Os testes 1 e 2 incluem observações documentadas na **gravação de 07/12/2026**. Para o teste 3, a equipe confirmou o funcionamento do programa, e os resultados numéricos apresentados são **previsões deduzidas do código MIPS**, não uma captura de execução dessa combinação exata. Para repetição controlada, utilize MARS 4.5, os mesmos valores de entrada e **arquivos de persistência removidos ou isolados**; o estado inicial deve ser o padrão do programa.
 
 | Caso | Entradas / ações | Resultado esperado | Resultado observado |
 |:--|:--|:--|:--|
 | **✅ 1. Funcionamento normal** | Sol **100**; iniciar a simulação e avançar uma hora | Exibir cultura, valores ideais, ambiente externo, ação dos equipamentos, ambiente interno, estado geral e salvar progresso | **Observado no vídeo:** cultura Alface, ciclo **1 de 3**, Sol **100**, exibição de valores ideais e decisões dos seis equipamentos; mensagem **“Estado salvo.”** |
 | **🛑 2. Entrada inválida** | Informar Sol **0** e, no modo de teste, temperatura **40 °C**, umidade **678%** e luminosidade **678%**; depois corrigir | Rejeitar cada entrada fora da faixa, sem aceitar o valor inválido, e solicitar nova tentativa | **Observado no vídeo:** **“VALOR INVALIDO! TENTE NOVAMENTE.”** e reapresentação do campo. Também foi demonstrada a rejeição do Sol **0**. |
-| **🧭 3. Situação limite** | Iniciar teste limpo com Sol **65536** (máximo permitido), temperatura externa **−153 °C**, umidade **0%** e luminosidade **100%** | Aceitar valores exatamente nos limites definidos e processar uma hora sem erro de validação | **Não verificado na gravação**; a inspeção das condições `ler_inteiro` indica aceitação dos extremos inclusivos. Repetir no MARS e registrar a saída observada para validação dinâmica. |
+| **🧭 3. Situação limite** | Iniciar **sem estado salvo**, Sol **65536** (máximo permitido), opção **2**, temperatura externa **−153 °C**, umidade **0%** e luminosidade **100%** | Aceitar os valores exatamente nos limites; para a **Alface** inicial (20 °C, 70%, 60%), o cálculo do código leva a condições internas **7 °C, 70%, 60%** após controle e estado geral **CRITICO**; exibir decisões dos seis equipamentos e registrar a hora | **Resultado informado pelo grupo:** programa funcionando corretamente e aceitando os extremos. **Valores específicos previstos pela análise do código:** 7 °C, 70%, 60% e `CRITICO`; não há captura dessa execução limite no vídeo para confirmar os números individualmente. |
 
 **Exemplo observado no teste normal:** em uma hora da simulação, as condições externas exibidas foram **−100 °C, 59% de umidade e 0% de luminosidade**; o programa mostrou decisões dos equipamentos, condições internas de **13 °C, 70% e 60%** e estado geral **CRITICO**. Esses valores são uma observação daquela execução, não uma previsão para toda inicialização.
 
 ## 🎬 5. Vídeo de demonstração
 
-**Gravação apresentada pelo grupo:** [Assistir no Google Drive](https://drive.google.com/file/d/1__0LKEmw43oHN5IlJqk2HG1JWBYjIncR/view?usp=sharing).
+**Vídeo final da demonstração (versão reduzida):** [▶️ Assistir no Google Drive](https://drive.google.com/file/d/1YWUXmg_JaoCrE4EJvy3UXstXlWCAQ1E1/view?usp=drive_link).
 
-> **Duração:** a gravação original (2min04,9s) ultrapassa o limite da professora. Foi preparada uma versão recortada com **1min59,2s** para a entrega, mas ainda é necessário publicá-la em uma URL acessível à professora e atualizar o link acima. A edição não altera o conteúdo do código.
+> **Duração:** versão final reduzida para **aproximadamente 1min59s**, respeitando o limite de **2 minutos**. O link do Google Drive foi verificado com permissão **qualquer pessoa com o link: leitor**.
 
 ## 👩‍🚀 6. Participação dos integrantes
 
@@ -151,7 +151,7 @@ As sugestões de IA foram usadas como **apoio**, não como substituto de testes 
 - O tempo é discreto (24 horas por Sol simulado), sem sincronização com o tempo marciano real.
 - A classificação textual não representa, isoladamente, a saúde biológica das plantas.
 - O histórico e a retomada dependem dos arquivos binários gerados pelo simulador e do suporte às **syscalls** de arquivo do MARS.
-- **Verificação adicional antes de submeter:** executar no MARS a situação limite e anexar seu resultado observado; publicar a versão do vídeo com até dois minutos e atualizar o link. A contagem de instruções, os procedimentos e o uso da pilha já foram verificados diretamente no arquivo definitivo.
+- **Rastreabilidade dos testes:** o teste de situação limite apresenta resultados derivados do código, além da confirmação geral de funcionamento pela equipe; a combinação exata não foi capturada na gravação. A contagem de instruções, os procedimentos e o uso da pilha foram conferidos diretamente no arquivo definitivo.
 
 ---
 
