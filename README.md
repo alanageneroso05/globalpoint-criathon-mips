@@ -138,8 +138,6 @@ Os testes 1 e 2 incluem observações documentadas na **gravação de 07/12/2026
 
 **Vídeo final da demonstração (versão reduzida):** [▶️ Assistir no Google Drive](https://drive.google.com/file/d/1YWUXmg_JaoCrE4EJvy3UXstXlWCAQ1E1/view?usp=drive_link).
 
-> **Duração:** versão final reduzida para **aproximadamente 1min59s**, respeitando o limite de **2 minutos**. O link do Google Drive foi verificado com permissão **qualquer pessoa com o link: leitor**.
-
 ## 👩‍🚀 6. Participação dos integrantes
 
 | Integrante | Contribuições |
