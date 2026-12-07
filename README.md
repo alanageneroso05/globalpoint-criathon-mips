@@ -136,7 +136,7 @@ Os testes 1 e 2 incluem observações documentadas na **gravação de 07/12/2026
 
 ## 🎬 5. Vídeo de demonstração
 
-**Vídeo final da demonstração (versão reduzida):** [▶️ Assistir no Google Drive](https://drive.google.com/file/d/1YWUXmg_JaoCrE4EJvy3UXstXlWCAQ1E1/view?usp=drive_link).
+**Vídeo final da demonstração:** [▶️ Assistir no Google Drive](https://drive.google.com/file/d/1YWUXmg_JaoCrE4EJvy3UXstXlWCAQ1E1/view?usp=drive_link).
 
 ## 👩‍🚀 6. Participação dos integrantes
 
