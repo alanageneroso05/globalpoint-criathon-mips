@@ -54,7 +54,7 @@ flowchart TD
 
 ## 🖥️ 2. Como executar
 
-**Arquivo principal:** [`src/GLOBALPOINT.asm`](https://github.com/alanageneroso05/globalpoint-criathon-mips/blob/main/src/GLOBALPOINT.asm), código completo
+**Arquivo principal:** [`src/GLOBALPOINT.asm`](https://github.com/alanageneroso05/globalpoint-criathon-mips/blob/main/src/GLOBALPOINT.asm) -> código completo.
 
 **Ambiente apresentado no vídeo:** MARS **4.5**, com Java instalado e simulação pelo painel **Run I/O**. Para reproduzir a execução, manter **Delayed Branching desabilitado** e pseudoinstruções habilitadas.
 
