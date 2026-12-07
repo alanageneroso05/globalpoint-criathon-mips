@@ -160,7 +160,7 @@ O grupo utilizou ferramentas de apoio ao **planejamento, implementação, depura
 
 **Exemplo concreto de uso e validação:** a IA foi usada como apoio na investigação de erros e nas orientações de validação. A rotina `ler_inteiro` (linhas 768–826) recebe a faixa permitida por meio de `$a1` (mínimo) e `$a2` (máximo), interpreta a entrada e, quando inválida, executa `ler_erro`, exibindo a mensagem e voltando a solicitar o valor. Na demonstração gravada, a temperatura **40 °C** foi rejeitada diante da faixa **−153 a 20 °C**, assim como a umidade **678%** diante da faixa **0 a 100%**. A repetição da solicitação no MARS constitui a evidência observável dessa verificação.
 
-**Critério adotado:** os parâmetros de Marte e dos cultivos são **aproximações didáticas**, e não valores agronômicos ou meteorológicos validados para operação real. As sugestões da IA foram utilizadas como apoio; a versão final foi definida, revisada e apresentada pelo grupo. O vídeo comprova os comportamentos que mostra, mas não substitui testes de todos os caminhos possíveis do programa.
+**Critério adotado:** os parâmetros de Marte e dos cultivos são **aproximações didáticas**, e não valores agronômicos ou meteorológicos validados para operação real. As sugestões da IA foram utilizadas como apoio; a versão final foi definida, revisada e apresentada pelo grupo.
 
 ## ⚠️ 8. Limitações conhecidas
 
